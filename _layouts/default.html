@@ -1,22 +1,31 @@
 <!-- https://github.com/pages-themes/minimal/blob/master/_layouts/default.html -->
 
 <!DOCTYPE html>
-<html lang="{{ site.lang | default: "en-US" }}">
+<html lang="en">
   <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
-{% seo %}
+    {% seo %}
     <link rel="stylesheet" href="https://luke-s0.github.io/assets/css/style.css">
-    <!--[if lt IE 9]>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.min.js"></script>
-    <![endif]-->
     {% include head-custom.html %}
   </head>
   <body>
     <div class="wrapper">
-      {{ content }}
+        <header>
+            <h1><a href="/">JavaScript Scripts</a></h1>
+            <hr>
+            <ul style="list-style-type: none;margin: 0px;padding:0px">
+                <li><b><a href="/" class="menu-btn">JavaScript Script Repository</a></b></li>
+                <li><a href="https://luke-s0.github.io" class="menu-btn">Back to main site</a></li>
+            </ul>
+            
+        </header>
+        <section>{{ content }}</section>
+        <footer>
+            <p>Copyright (C) Luke-S0 2026</p>
+            <p><small>Hosted on GitHub Pages &mdash; Theme by <a href="https://github.com/orderedlist">orderedlist</a></small></p>
+        </footer>
     </div>
     <script src="{{ "/assets/js/scale.fix.js" | relative_url }}"></script>
   </body>
