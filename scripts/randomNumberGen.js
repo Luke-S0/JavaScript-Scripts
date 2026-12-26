@@ -1,6 +1,6 @@
 function generateInt() {
-    const minimumBound = prompt();
-    const maximumBound = prompt();
+    const minimumBound = Number(prompt());
+    const maximumBound = Number(prompt());
 
     const randInt = Math.floor(Math.random() * (maximumBound - minimumBound) + minimumBound)
     console.log(randInt)
