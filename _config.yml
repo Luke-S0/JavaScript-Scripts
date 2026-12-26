@@ -1,0 +1,4 @@
+title: Luke-S0
+remote_theme: Luke-s0/Luke-S0.github.io
+plugins:
+- jekyll-remote-theme
