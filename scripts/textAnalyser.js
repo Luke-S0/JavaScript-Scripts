@@ -8,4 +8,12 @@ function textAnalysis(text) {
     return summary
 }
 
-console.log(textAnalysis("The quick   brown fox jumps over the lazy dog."))
+const textInputElement = document.getElementById("text")
+const analyseButton = document.getElementById("analyseButton")
+const result = document.getElementById("result")
+
+analyseButton.addEventListener("click", () => {
+    const textToAnalyse = textInputElement.value;
+    const summary = textAnalysis(textToAnalyse);
+    result.textContent = summary;
+})
