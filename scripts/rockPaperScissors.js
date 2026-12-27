@@ -23,6 +23,13 @@ function rockPaperScissors(playerChoice) {
 
 }
 
+function displayResult(result, element) {
+    element.textContent = "Computer is choosing..."
+    setTimeout(function() {
+        element.textContent = result
+    }, 3000)
+}
+
 const rockButton = document.getElementById("rock")
 const paperButton = document.getElementById("paper")
 const scissorsButton = document.getElementById("scissors")
@@ -30,15 +37,15 @@ const resultElement = document.getElementById("result")
 
 rockButton.addEventListener("click", () => {
     result = rockPaperScissors("rock");
-    resultElement.textContent = result;
+    displayResult(result, resultElement)
 })
 
 paperButton.addEventListener("click", () => {
     result = rockPaperScissors("paper");
-    resultElement.textContent = result;
+    displayResult(result, resultElement)
 })
 
 scissorsButton.addEventListener("click", () => {
     result = rockPaperScissors("scissors");
-    resultElement.textContent = result;
+    displayResult(result, resultElement)
 })
