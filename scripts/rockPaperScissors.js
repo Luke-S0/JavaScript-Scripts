@@ -1,5 +1,7 @@
-let playerScore = 0;
-let computerScore = 0;
+let scores = {
+    player: 0,
+    computer: 0
+}
 
 function rockPaperScissors(playerChoice) {
     const choices = ["rock", "paper", "scissors"]
@@ -12,29 +14,29 @@ function rockPaperScissors(playerChoice) {
     if((game.player === "scissors" && game.computer === "paper") ||
     (game.player === "paper" && game.computer === "rock") ||
     (game.player === "rock" && game.computer === "scissors")) {
-        playerScore += 1
-        return `You chose ${game.player} and computer chose ${game.computer}. YOU WIN.`
+        scores.player += 1
+        return `Player gets the point! ${game.player} beats ${game.computer}.`
     }
     else if((game.computer === "scissors" && game.player === "paper") ||
     (game.computer === "paper" && game.player === "rock") ||
     (game.computer === "rock" && game.player === "scissors")) {
-        computerScore += 1
-        return `You chose ${game.player} and computer chose ${game.computer}. YOU LOST.`
+        scores.computer += 1
+        return `Computer gets the point! ${game.computer} beats ${game.player}.`
     }
     else {
-        return `You chose ${game.player} and computer chose ${game.computer}. DRAW.`
+        return `It's a tie. You both chose ${game.player}.`
     }
 
 }
 
 function hasGameEnded() {
-    if (playerScore === 3 || computerScore === 3) {
+    if (scores.player === 3 || scores.computer === 3) {
         console.log("Game over")
         for (let i=0;i<choices.length;i++) {
             choices[i].setAttribute("disabled", "")
         }
         winLabel.style.display = "block"
-        winLabel.textContent = `Player scored ${playerScore}. Computer scored ${computerScore}.`
+        winLabel.textContent = `Player scored ${scores.player}. Computer scored ${scores.computer}.`
         resetBtn.style.display = "block"
     }
     
@@ -51,8 +53,8 @@ function displayResult(result) {
         for (let i=0;i<choices.length;i++) {
             choices[i].removeAttribute("disabled")
         }
-        computerScoreElement.textContent = computerScore
-        playerScoreElement.textContent = playerScore
+        computerScoreElement.textContent = scores.computer
+        playerScoreElement.textContent = scores.player
         hasGameEnded()
     }, 1800)
     
@@ -76,7 +78,7 @@ for (let i=0;i<choices.length;i++) {
 }
 
 resetBtn.addEventListener("click", () => {
-    playerScore = computerScore = 0
+    scores.computer = scores.player = 0
     computerScoreElement.textContent = playerScoreElement.textContent = "0"
     resultElement.textContent = ""
     winLabel.style.display = resetBtn.style.display = "none"
