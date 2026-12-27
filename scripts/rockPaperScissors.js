@@ -10,38 +10,43 @@ function rockPaperScissors(playerChoice) {
     if((game.player === "scissors" && game.computer === "paper") ||
     (game.player === "paper" && game.computer === "rock") ||
     (game.player === "rock" && game.computer === "scissors")) {
-        return "Player won."
+        return `You chose ${game.player} and computer chose ${game.computer}. YOU WIN.`
     }
     else if((game.computer === "scissors" && game.player === "paper") ||
     (game.computer === "paper" && game.player === "rock") ||
     (game.computer === "rock" && game.player === "scissors")) {
-        return "Computer won"
+        return `You chose ${game.player} and computer chose ${game.computer}. YOU LOST.`
     }
     else {
-        return "Draw"
+        return `You chose ${game.player} and computer chose ${game.computer}. DRAW.`
     }
 
 }
 
 function displayResult(result, element, choices) {
+    // disable button interactions while computer chooses
     for (i=0;i<choices.length;i++) {
         choices[i].setAttribute("disabled", "")
     }
     element.textContent = "Computer is choosing..."
+    // wait 1.8 seconds before displaying result and re-enabling buttons
     setTimeout(function() {
         element.textContent = result;
         for (i=0;i<choices.length;i++) {
             choices[i].removeAttribute("disabled")
         }
-    }, 3000)
+    }, 1800)
     
 }
 
+// get all elements with class choice
 const choices = document.querySelectorAll(".choice")
+const resultElement = document.getElementById("result")
+
+// add EventListener to each element in the NodeList
 for (let i=0;i<choices.length;i++) {
     choices[i].addEventListener("click", () => {
     result = rockPaperScissors(choices[i].id);
     displayResult(result, resultElement, choices)
 })
 }
-const resultElement = document.getElementById("result")
