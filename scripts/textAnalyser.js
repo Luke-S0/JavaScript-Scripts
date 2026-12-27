@@ -7,12 +7,12 @@ function textAnalysis(text) {
     const characterCount = words.length
 
     let longestWord = {
-        word: "",
-        length: 0,
+        word: wordsWithoutSingleSpecialCharacters[0],
+        length: wordsWithoutSingleSpecialCharacters[0].length
     }
     let shortestWord = {
         word: wordsWithoutSingleSpecialCharacters[0],
-        length: wordsWithoutSingleSpecialCharacters[0].length,
+        length: wordsWithoutSingleSpecialCharacters[0].length
     }
 
     for (let i=0;i<wordsWithoutSingleSpecialCharacters.length;i++) {
