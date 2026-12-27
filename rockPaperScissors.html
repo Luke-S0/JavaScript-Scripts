@@ -9,7 +9,13 @@ title: Random integer generator
             border-radius: 12px;
             padding: 12px;
             background-color: #222;
-        }        
+        }   
+        #win-label {
+            border: 2px solid #373;
+            border-radius: 12px;
+            padding: 12px;
+            background-color: #262;
+        }       
     </style>
 </head>
 <body>
@@ -18,6 +24,9 @@ title: Random integer generator
     <button class="choice" id="rock">Rock</button>
     <button class="choice" id="paper">Paper</button>
     <button class="choice" id="scissors">Scissors</button>
+    
     <p id="result"></p>
+    <p id="win-label" style="display:none"></p>
+    <button id="reset" style="display:none">Reset game</button>
 </body>
 <script src="./scripts/rockPaperScissors.js" defer></script>
