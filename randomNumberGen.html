@@ -2,10 +2,35 @@
 layout: default
 title: Random integer generator
 ---
+<head>
+    <style>
+        #result {
+            border: 2px solid #333;
+            border-radius: 12px;
+            padding: 12px;
+            background-color: #222;
+        }
+
+        input {
+            background-color: #222;
+            border: 2px solid #333;
+            border-radius: 12px;
+            padding: 12px;
+        }
+    </style>
+</head>
 <body>
-    <input id="minBound"><br>
-    <input id="maxBound"><br>
-    <button id="generateNumber">Generate random number</button>
+    <table>
+        <tr>
+            <td><p><b>Lower bound</b></p></td>
+            <td><input id="minBound"><br></td>
+        </tr>
+        <tr>
+            <td><p><b>Upper bound</b></p></td>
+            <td><input id="maxBound"><br></td>
+        </tr>
+    </table><br>
+    <button id="generateNumber">Generate random number</button><br>
     <p id="result"></p>
 </body>
 <script src="scripts/randomNumberGen.js" defer></script>
