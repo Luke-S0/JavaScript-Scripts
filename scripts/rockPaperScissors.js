@@ -36,7 +36,6 @@ function hasGameEnded() {
         winLabel.style.display = "block"
         winLabel.textContent = `Player scored ${playerScore}. Computer scored ${computerScore}.`
         resetBtn.style.display = "block"
-        computerScoreElement.textContent = playerScoreElement.textContent = "0"
     }
     
 }
@@ -78,6 +77,8 @@ for (let i=0;i<choices.length;i++) {
 
 resetBtn.addEventListener("click", () => {
     playerScore = computerScore = 0
+    computerScoreElement.textContent = playerScoreElement.textContent = "0"
+    resultElement.textContent = ""
     winLabel.style.display = resetBtn.style.display = "none"
     for (let i=0;i<choices.length;i++) {
         choices[i].removeAttribute("disabled")
