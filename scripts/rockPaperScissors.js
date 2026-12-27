@@ -1,9 +1,9 @@
 
 function rockPaperScissors(playerChoice) {
     const choices = ["rock", "paper", "scissors"]
-    computerChoice = choices[Math.floor(Math.random() * 3)]
+    const computerChoice = choices[Math.floor(Math.random() * 3)]
 
-    game = {
+    let game = {
         player: playerChoice,
         computer: computerChoice
     }
@@ -23,29 +23,25 @@ function rockPaperScissors(playerChoice) {
 
 }
 
-function displayResult(result, element) {
+function displayResult(result, element, choices) {
+    for (i=0;i<choices.length;i++) {
+        choices[i].setAttribute("disabled", "")
+    }
     element.textContent = "Computer is choosing..."
     setTimeout(function() {
-        element.textContent = result
+        element.textContent = result;
+        for (i=0;i<choices.length;i++) {
+            choices[i].removeAttribute("disabled")
+        }
     }, 3000)
+    
 }
 
-const rockButton = document.getElementById("rock")
-const paperButton = document.getElementById("paper")
-const scissorsButton = document.getElementById("scissors")
+const choices = document.querySelectorAll(".choice")
+for (let i=0;i<choices.length;i++) {
+    choices[i].addEventListener("click", () => {
+    result = rockPaperScissors(choices[i].id);
+    displayResult(result, resultElement, choices)
+})
+}
 const resultElement = document.getElementById("result")
-
-rockButton.addEventListener("click", () => {
-    result = rockPaperScissors("rock");
-    displayResult(result, resultElement)
-})
-
-paperButton.addEventListener("click", () => {
-    result = rockPaperScissors("paper");
-    displayResult(result, resultElement)
-})
-
-scissorsButton.addEventListener("click", () => {
-    result = rockPaperScissors("scissors");
-    displayResult(result, resultElement)
-})
