@@ -1,3 +1,5 @@
+let playerScore = 0;
+let computerScore = 0;
 
 function rockPaperScissors(playerChoice) {
     const choices = ["rock", "paper", "scissors"]
@@ -10,11 +12,13 @@ function rockPaperScissors(playerChoice) {
     if((game.player === "scissors" && game.computer === "paper") ||
     (game.player === "paper" && game.computer === "rock") ||
     (game.player === "rock" && game.computer === "scissors")) {
+        playerScore += 1
         return `You chose ${game.player} and computer chose ${game.computer}. YOU WIN.`
     }
     else if((game.computer === "scissors" && game.player === "paper") ||
     (game.computer === "paper" && game.player === "rock") ||
     (game.computer === "rock" && game.player === "scissors")) {
+        computerScore += 1
         return `You chose ${game.player} and computer chose ${game.computer}. YOU LOST.`
     }
     else {
@@ -23,6 +27,11 @@ function rockPaperScissors(playerChoice) {
 
 }
 
+function hasGameEnded() {
+    if (playerScore === 3 || computerScore === 3) {
+        console.log("Game over")
+    }
+}
 function displayResult(result, element, choices) {
     // disable button interactions while computer chooses
     for (i=0;i<choices.length;i++) {
@@ -37,6 +46,7 @@ function displayResult(result, element, choices) {
         }
     }, 1800)
     
+    hasGameEnded()
 }
 
 // get all elements with class choice
