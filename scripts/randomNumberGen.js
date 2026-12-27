@@ -1,6 +1,11 @@
 function generateInt(minimumBound, maximumBound, decimalPlaces) {
-
-    const randInt = (Math.random() * (maximumBound+1 - minimumBound) + minimumBound).toFixed(decimalPlaces)
+    let range = 0;
+    if (decimalPlaces !== 0) {
+        range = (maximumBound+1 - minimumBound)
+    } else {
+        range = (maximumBound - minimumBound)
+    }
+    const randInt = (Math.random() * range + minimumBound).toFixed(decimalPlaces)
     return randInt
 
 }
