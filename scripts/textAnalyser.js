@@ -35,7 +35,6 @@ Shortest Word: ${shortestWord.word} (${shortestWord.length} characters)`
     return summary
 }
 
-/*
 const textInputElement = document.getElementById("text")
 const analyseButton = document.getElementById("analyseButton")
 const result = document.getElementById("result")
@@ -45,5 +44,3 @@ analyseButton.addEventListener("click", () => {
     const summary = textAnalysis(textToAnalyse);
     result.textContent = summary;
 })
-*/
-console.log(textAnalysis("The quick brown fox jumps over the lazy dog"))
