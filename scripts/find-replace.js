@@ -13,14 +13,14 @@ function findAndReplace(text, findRegex, replace, flags="") {
 }
 
 const regexElement = document.getElementById("regex-find")
-const replaceElement = document.getElementById("replace")
+const replaceElement = document.getElementById("replace-field")
 const textAreaElement = document.getElementById("text")
 const replaceButton = document.getElementById("replace")
 const resultElement = document.getElementById("result")
 const errorElement = document.getElementById("error")
 
 replaceButton.addEventListener("click", () => {
-    const text = textAreaElement.textContent
+    const text = textAreaElement.value
     const findRegex = regexElement.value
     const replace = replaceElement.value
     
