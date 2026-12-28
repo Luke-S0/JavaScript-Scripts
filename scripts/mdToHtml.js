@@ -72,6 +72,3 @@ function convertMDToHTML(markdown) {
 
     console.log(html)
 }
-
-convertMDToHTML(`**bold** the **bold**
----`)
