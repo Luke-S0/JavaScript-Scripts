@@ -26,6 +26,10 @@ function convertMDToHTML(markdown) {
             regex: /^\s*# (.*)/mg,
             replace: "<h1>$1</h1>"
         },
+        {
+            regex: /!\[(.*)\]\((.*)\)/mg,
+            replace: "<img src=\"$2\" alt=\"$1\">"
+        }
     ]
 
     for (let i=0;i<toReplace.length;i++) {
@@ -36,4 +40,5 @@ function convertMDToHTML(markdown) {
 }
 
 convertMDToHTML(`## HEADER1
-## header`)
+## header
+![Image](example.com)`)
