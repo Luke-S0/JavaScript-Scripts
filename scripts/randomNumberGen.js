@@ -1,10 +1,5 @@
 function generateInt(minimumBound, maximumBound, decimalPlaces) {
-    let range = 0;
-    if (decimalPlaces !== 0) {
-        range = (maximumBound+1 - minimumBound)
-    } else {
-        range = (maximumBound - minimumBound)
-    }
+    let range = maximumBound - minimumBound
     const randInt = (Math.random() * range + minimumBound).toFixed(decimalPlaces)
     return randInt
 
