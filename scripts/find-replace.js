@@ -1,4 +1,4 @@
-function findAndReplace(text, findRegex, replace, flags) {
+function findAndReplace(text, findRegex, replace, flags="") {
     let flagsToUse = "";
     if (flags.includes("g")) flagsToUse = flags
     else flagsToUse = `g${flags}`
@@ -6,4 +6,3 @@ function findAndReplace(text, findRegex, replace, flags) {
     const replacedString = text.replaceAll(regex, replace)
     console.log(replacedString)
 }
-
