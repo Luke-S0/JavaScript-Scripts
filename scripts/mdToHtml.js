@@ -1,7 +1,25 @@
 function convertMDToHTML(markdown) {
     let html = markdown
 
-    toReplace = [
+    const toReplace = [
+        // BOLD, ITALICS
+        {
+            regex: /\*\*(.*?)\*\*/mg,
+            replace: "<strong>$1</strong>"
+        },
+        {
+            regex: /__(.*?)__/mg,
+            replace: "<strong>$1</strong>"
+        },
+        {
+            regex: /\*(.*?)\*/mg,
+            replace: "<em>$1</em>"
+        },
+        {
+            regex: /_(.*?)_/mg,
+            replace: "<em>$1</em>"
+        },
+        // HEADINGS
         {
             regex: /^\s*###### (.*)/mg,
             replace: "<h6>$1</h6>"
@@ -26,13 +44,25 @@ function convertMDToHTML(markdown) {
             regex: /^\s*# (.*)/mg,
             replace: "<h1>$1</h1>"
         },
+        // LINKS AND IMGS
         {
             regex: /!\[(.*)\]\((.*)\)/mg,
             replace: "<img src=\"$2\" alt=\"$1\">"
         },
         {
             regex: /\[(.*)\]\((.*)\)/mg,
-            replace: "<a href=\"$2\>$1</a>"
+            replace: "<a href=\"$2\">$1</a>"
+        },
+        
+        // BLOCKQUOTES
+        {
+            regex: /^> (.*)/mg,
+            replace: "<blockquote>$1</blockquote>"
+        },
+        // DIVIDERS
+        {
+            regex: /-{3,}/mg,
+            replace: "<hr>"
         }
     ]
 
@@ -43,7 +73,5 @@ function convertMDToHTML(markdown) {
     console.log(html)
 }
 
-convertMDToHTML(`## HEADER1
-## header
-![Image](example.com)
-[Google](https://www.google.com)`)
+convertMDToHTML(`**bold** the **bold**
+---`)
