@@ -29,6 +29,10 @@ function convertMDToHTML(markdown) {
         {
             regex: /!\[(.*)\]\((.*)\)/mg,
             replace: "<img src=\"$2\" alt=\"$1\">"
+        },
+        {
+            regex: /\[(.*)\]\((.*)\)/mg,
+            replace: "<a href=\"$2\>$1</a>"
         }
     ]
 
@@ -41,4 +45,5 @@ function convertMDToHTML(markdown) {
 
 convertMDToHTML(`## HEADER1
 ## header
-![Image](example.com)`)
+![Image](example.com)
+[Google](https://www.google.com)`)
