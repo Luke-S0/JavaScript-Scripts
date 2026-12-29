@@ -11,3 +11,7 @@ function updateDateAndTime() {
 
     dateElement.textContent = dateNow.toLocaleDateString()
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+    setInterval(updateDateAndTime, 1000)
+})
