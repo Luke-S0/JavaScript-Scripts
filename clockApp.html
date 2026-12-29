@@ -4,24 +4,37 @@ title: Clock App
 ---
 <head>
     <style>
-        #result {
+
+        #dateTimeDisplay {
             border: 2px solid #333;
             border-radius: 12px;
             padding: 12px;
             background-color: #222;
-        }        
+            text-align: center;
+        }
+
+        #time {
+            font-family: monospace;
+            font-size: 55px;
+        }
+
+        #date {
+            font-size: 25px
+        }
     </style>
 </head>
 <body>
     <h2>Clock App</h2>
     <p>Display a large clock with the date and time. You can view the source code <a href="https://github.com/Luke-S0/JavaScript-Scripts/blob/main/scripts/clockApp.js">here.</a></p>
-    <p id="time">
-        <span id="hours">hh</span>
-        :
-        <span id="mins">mm</span>
-        :
-        <span id="seconds">ss</span>
-    </p>
-    <p id="date">date</p>
+    <div id="dateTimeDisplay">
+        <p id="time">
+            <span id="hours">hh</span>
+            :
+            <span id="mins">mm</span>
+            :
+            <span id="seconds">ss</span>
+        </p>
+        <p id="date">date</p>
+    </div>
 </body>
 <script src="scripts/clockApp.js" defer></script>
